@@ -27,3 +27,12 @@
 - MARC 21 bibliyografik veri formatı: https://www.loc.gov/marc/bibliographic/
 - Supabase RLS: https://supabase.com/docs/guides/database/postgres/row-level-security
 - Supabase Storage: https://supabase.com/docs/guides/storage/security/access-control
+
+## v0.2 – Bulut pilotu (10.12.2026)
+- Yerel prototip: https://marc-denetim-paneli.vercel.app/
+- Bulut pilotu: https://marc-denetim-paneli.vercel.app/cloud
+- Supabase projesinde şema ve özel marc-source bucket kuruldu. Sekiz uygulama tablosunda RLS etkin.
+- Bulut ekranı e-posta/şifre ile Supabase Auth kullanır; hesaplar yönetici tarafından oluşturulmalıdır. Kullanıcı oluşturmak otomatik olarak erişim vermez. Yönetici SQL Editor üzerinden ilgili auth.users UUID değerini marc_members tablosuna eklemelidir. Roller: admin, uploader, expert, adjudicator, developer.
+- Başlangıç: Authentication > Users > Add user ile test yöneticisi ve en az iki ayrı uzman hesabı oluşturun. SQL Editor'da her kullanıcıya marc_members üyeliği atayın; uzman ataması bulut ekranında uzman UUID ile yapılır.
+- Bulut pilotunda kayıt ve kaynak yükleme, bağımsız inceleme, taslak kaydetme, gönderim sonrası kilitleme ve gönderilen incelemeleri JSON olarak dışa aktarma kodu vardır. Nihai Gold onayı henüz devre dışıdır. Tam RDA motoru ve çok hesaplı gerçek tarayıcı testi tamamlanmadı; gerçek kurum verisi kullanmayın.
+- Yayımlanabilir Supabase anahtarı kullanılır; service_role anahtarı istemciye veya repoya koyulmaz. Bu repo şu an public olduğundan yalnızca kaynak kodu barındırmalıdır.
